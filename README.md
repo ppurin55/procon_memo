@@ -1,24 +1,75 @@
-# README
+# 競プロ学習メモ
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## 概要
 
-Things you may want to cover:
+競技プログラミングで解いた問題を記録・管理するためのWebアプリケーションです。問題名・難易度・使用したアルゴリズム・解法メモを保存でき、後から素早く振り返ることができます。
 
-* Ruby version
+本アプリはレシピ管理アプリの開発経験を素に、ほぼ自分で設計・実装しました。ただし、CSSの作成とその適用はAIに任せました。
 
-* System dependencies
+---
 
-* Configuration
+## 使用技術
 
-* Database creation
+| 技術 | バージョン |
+|---|---|
+| Ruby | 3.3.6 |
+| Ruby on Rails | 8.1.3 |
+| SQLite | 3系 |
 
-* Database initialization
+---
 
-* How to run the test suite
+## 機能一覧
 
-* Services (job queues, cache servers, search engines, etc.)
+- 問題の一覧表示
+- 問題の詳細表示
+- 問題の新規登録
+- 問題の編集
+- 問題の削除
+- 問題名・アルゴリズム・難易度でのキーワード検索
+- 解いた問題の総数表示
+- 難易度別の問題数表示
 
-* Deployment instructions
+---
 
-* ...
+## セットアップ手順
+
+### 1. リポジトリをクローン
+
+```bash
+git clone https://github.com/ppurin55/procon_memo.git
+cd procon_memo
+```
+
+### 2. gemのインストール
+
+```bash
+bundle install
+```
+
+### 3. データベースの作成
+
+```bash
+rails db:migrate
+```
+
+### 4. サーバーの起動
+
+```bash
+rails server
+```
+
+### 5. ブラウザでアクセス
+
+```
+http://localhost:3000
+```
+
+---
+
+## 使い方
+
+1. トップページから解いた問題の一覧と統計を確認できます
+2. 「新しい問題を追加」から問題を登録できます
+3. 検索フォームに問題名・アルゴリズム・難易度を入力して検索できます
+4. 問題をクリックすると詳細ページへ移動します
+5. 詳細ページから編集・削除ができます
