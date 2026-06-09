@@ -1,0 +1,21 @@
+<h1><%= @problem.title %></h1>
+
+<div class="problem-detail">
+  <h2>難易度</h2>
+  <p><%= @problem.difficulty %></p>
+
+  <h2>アルゴリズム</h2>
+  <p><%= @problem.algorithm %></p>
+
+  <h2>メモ</h2>
+  <p><%= @problem.memo %></p>
+
+  <h2>解いた日</h2>
+  <p><%= @problem.solved_at %></p>
+</div>
+
+<div class="actions">
+  <%= link_to "編集", edit_problem_path(@problem), class: "btn btn-primary" %>
+  <%= link_to "削除", @problem, data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" }, class: "btn btn-danger" %>
+  <%= link_to "一覧に戻る", problems_path, class: "btn btn-secondary" %>
+</div>

@@ -1,0 +1,34 @@
+<h1>問題を追加</h1>
+
+<%= form_with model: @problem do |f| %>
+  <p>
+    <%= f.label :title, "問題名" %><br>
+    <%= f.text_field :title %>
+  </p>
+
+  <p>
+    <%= f.label :difficulty, "難易度" %><br>
+    <%= f.text_field :difficulty %>
+  </p>
+
+  <p>
+    <%= f.label :algorithm, "アルゴリズム" %><br>
+    <%= f.text_field :algorithm %>
+  </p>
+
+  <p>
+    <%= f.label :memo, "メモ" %><br>
+    <%= f.text_area :memo %>
+  </p>
+
+  <p>
+    <%= f.label :solved_at, "解いた日" %><br>
+    <%= f.date_select :solved_at %>
+  </p>
+
+  <%= f.submit "保存" %>
+<% end %>
+
+<div class="actions">
+  <%= link_to "一覧に戻る", problems_path, class: "btn btn-secondary" %>
+</div>

@@ -1,0 +1,27 @@
+<h1>競技プログラムメモ</h1>
+
+<div class="stats">
+  <div class="stat-card">
+    <span><%= @total %></span>問解いた
+  </div>
+  <% @difficulty_counts.each do |difficulty, count| %>
+    <div class="stat-card">
+      <span><%= count %></span><%= difficulty %>
+    </div>
+  <% end %>
+</div>
+
+<%= form_with url: problems_path, method: :get, class: "search-form" do |f| %>
+  <%= f.text_field :search, placeholder: "問題名やアルゴリズム名で検索", value: params[:search] %>
+  <%= f.submit "検索" %>
+<% end %>
+
+<%= link_to "新しい問題を追加", new_problem_path, class: "btn btn-primary" %>
+
+<ul class="problem-list">
+  <% @problems.each do |problem| %>
+    <li>
+      <%= link_to problem.title, problem %>
+    </li>
+  <% end %>
+</ul>
